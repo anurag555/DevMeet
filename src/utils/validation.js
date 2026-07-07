@@ -58,7 +58,53 @@ const validateSigninData = async (data) => {
   const token= await user.getJWT();
   return token;  
 };
+
+const validateUpdateData=async(req)=>{
+ const ALLOWED_UPDATES=["firstName","lastName","photoUrl","about","gender","age","skills"];
+  const isUpdateAllowed=Object.keys(req.body).every((k)=>ALLOWED_UPDATES.includes(k));
+  if(!isUpdateAllowed){
+    const error = new Error("Update not allowed");
+    error.name = "UpdateNotAllowedError";
+    throw error;}
+    if(req.body.skills && req?.body?.skills?.length>50){
+      const error=new Error("Update not allowed cannot add more than 50 skills ");
+      error.name="UpdateNotAllowedError";
+      throw error;
+    }
+    if(req.body.firstName && req?.body?.firstName?.length>50){
+      const error=new Error("first name cannot be more than 50 characters");
+      error.name="UpdateNotAllowedError";
+      throw error;
+    }
+     if(req.body.lastName && req?.body?.lastName?.length>50){
+      const error=new Error("last name cannot be more than 50 characters");
+      error.name="UpdateNotAllowedError";
+      throw error;
+    }
+     if(req.body.about && req?.body?.about?.length>100){
+      const error=new Error("about cannot be more than 100 characters");
+      error.name="UpdateNotAllowedError";
+      throw error;
+    }
+     if(req.body.gender && !(["male","female","other"].includes(req?.body?.gender))){
+      const error=new Error("gender data is not valid");
+      error.name="UpdateNotAllowedError";
+      throw error;
+    }
+    const user = await User.findByIdAndUpdate(
+      req?.user?._id,
+      req.body,
+      { new:true, runValidators:true }
+    );
+    if(!user)
+      {const errot=new Error("user not found");
+      error.name="UpdateNotAllowedError";
+      throw error;}
+
+    return user;
+};
 module.exports={
 validateSignupData,
-validateSigninData
+validateSigninData,
+validateUpdateData
 };

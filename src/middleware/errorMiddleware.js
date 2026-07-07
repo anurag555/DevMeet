@@ -29,7 +29,16 @@ const errorMiddleware = (err, req, res, next) => {
 
    //=====Autherror
 
-   if(err.name==="Autherror")
+   if(err.name==="AuthError")
+   {
+    return res.status(400).json({
+      success:false,
+      message:err.message
+    });
+   }
+
+   //====== connection request error 
+   if(err.name==="requestErrorr")
    {
     return res.status(400).json({
       success:false,

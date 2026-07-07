@@ -62,6 +62,10 @@ const userSchema = new mongoose.Schema({
       message: "Each skill must be at most 20 characters long"
     }
   ]
+},
+about:{
+  type:String,
+  maxlength:100
 }
 }, { timestamps: true });
 
@@ -72,6 +76,7 @@ userSchema.methods.getJWT=async function (){
   });
   return token;
 };
+
 userSchema.methods.validatePassword=async function(passwordInputByUser){
   const user=this;
   const passwordHash=user.password;

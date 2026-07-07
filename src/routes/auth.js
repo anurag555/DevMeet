@@ -13,7 +13,6 @@ router.post("/signup", async (req,res,next)=>{
     //encrypt the password
    const passwordHash=await bcrypt.hash(password,10);
     
-   
     await User.create({
       firstName,
       lastName,
@@ -34,7 +33,10 @@ router.post("/signup", async (req,res,next)=>{
   try{
     const token= await validateSigninData(req.body);
     
-    res.cookie("token",token);
+    res.cookie("token",token,
+       { expires: new Date(Date.now()+7*24*60*60*1000)
+       }
+    );
     return res.status(200).json({
       success:true,
       message:"login successfull"
@@ -47,5 +49,14 @@ router.post("/signup", async (req,res,next)=>{
  });
 
  //logout
+
+ router.post("/logout",(req,res)=>{
+ res.cookie("token",null,{
+    maxAge:0
+ }).status(200).json({
+    success:true,
+    message:"logout successfully"
+ });
+ });
 
  module.exports=router;
