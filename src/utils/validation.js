@@ -1,6 +1,11 @@
 const {User}=require("../models/user");
 const validator = require("validator");
+const dotenv=require("dotenv");
+const jwt=require("jsonwebtoken");
 const bcrypt=require("bcrypt");
+
+
+
 const validateSignupData = (data) => {
   const { firstName, lastName, email, password } = data;
 
@@ -43,18 +48,15 @@ const validateSigninData = async (data) => {
     throw error;
   }
 
-  const isPasswordValid = await bcrypt.compare(
-    password,
-    user.password
-  );
+  const isPasswordValid = await user.validatePassword(password);
 
   if (!isPasswordValid) {
     const error = new Error("Invalid email or password.");
     error.name = "ValidateSigninError";
     throw error;
   }
-
-  return user;
+  const token= await user.getJWT();
+  return token;  
 };
 module.exports={
 validateSignupData,

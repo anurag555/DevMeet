@@ -2,6 +2,8 @@ const express = require("express");
 const{userAuth}=require("./middleware/auth");
 const {validateSignupData, validateSigninData}=require("./utils/validation");
 const bcrypt=require("bcrypt");
+const jwt=require('jsonwebtoken');
+const cookieParser=require('cookie-parser');
 const connectDB=require("./config/database");
 const {User}=require("./models/user");
 const {errorMiddleware}=require("./middleware/errorMiddleware");
@@ -10,6 +12,8 @@ const app = express();
 
 //used as a middle ware to parse Json bodies
 app.use(express.json()); 
+// used as a middleware to parse the cookies 
+app.use(cookieParser());
 
 // signup
 app.post("/users", async (req,res,next)=>{
@@ -39,7 +43,9 @@ app.post("/users", async (req,res,next)=>{
  //signin
  app.post("/users/login",async(req,res,next)=>{
   try{
-    validateSigninData(req.body);
+    const token= await validateSigninData(req.body);
+    
+    res.cookie("token",token);
     return res.status(200).json({
       success:true,
       message:"login successfull"
@@ -51,9 +57,23 @@ app.post("/users", async (req,res,next)=>{
   }
  });
 
+// get profile 
+app.get("/profile",userAuth,async(req,res,next)=>{
+  try{
+   const user=req?.user;
+     return res.status(200).json({
+      success:true,
+      message:user
+    });
+  }
+  catch(err)
+  {
+    next(err);
+  }
+});
 
 // get all users
-app.get("/users", async (req,res,next)=>{
+app.get("/users", userAuth,async (req,res,next)=>{
   try{
     const users = await User.find();
 

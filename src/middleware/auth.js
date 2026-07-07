@@ -1,16 +1,25 @@
-const express = require("express");
-const app = express();
+const jwt = require("jsonwebtoken");
+const { User } = require("../models/user");
 
-//used as a middle ware to parse Json bodies
-app.use(express.json());
-
-const userAuth=(req,res,next)=>{
-    const token="xyzp";
-    if(token==="xyz")
-    {
-        console.log("valid");
-        next();
+const userAuth = async (req, res, next) => {
+  try {
+    const decoded = jwt.verify(
+      req.cookies.token,
+      process.env.JWT_KEY
+    );
+    const user = await User.findById(decoded._id);
+    if (!user) {
+      const error = new Error("Authentication failed.");
+      error.name = "AuthError";
+      throw error;
     }
-    res.status(401).send("unauthorized access");
-}
-module.exports={userAuth};
+
+    req.user = user;
+
+    next();
+  } catch (err) {
+    next(err);
+  }
+};
+
+module.exports = { userAuth };
