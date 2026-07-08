@@ -1,6 +1,5 @@
 const express = require("express");
-const{userAuth}=require("./middleware/auth");
-const{User}=require('./models/user');
+
 const cookieParser=require('cookie-parser');
 const connectDB=require("./config/database");
 const {errorMiddleware}=require("./middleware/errorMiddleware");

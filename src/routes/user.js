@@ -1,5 +1,6 @@
 const express=require('express');
 const { userAuth } = require('../middleware/auth');
+const {User}=require('../models/user');
 const { ConnectionRequest } = require('../models/connectionRequest');
 const router=express.Router();
 
@@ -56,5 +57,54 @@ router.get("/user/connections",userAuth,async(req,res,next)=>{
 });
 
 
+//feed api 
+
+router.get("/feed",userAuth,async(req,res,next)=>{
+try{
+       const loggedInUser=req.user;
+
+       // pagination logic 
+
+       const page=parseInt(req.query.page)||1;
+       let limit=parseInt(req.query.limit)||10;
+       limit=limit>50?50:limit;
+       const skip=(page-1)*limit;
+
+
+       // all the connection request that logged in user sent or received
+       const connectionRequest=await ConnectionRequest.find({
+        $or:[{fromUserId:loggedInUser},
+            {toUserId:loggedInUser}
+        ]
+       }).select("fromUserId toUserId");
+
+       //user hidden from the feed
+       const hideUserFromFeed=new Set();
+       connectionRequest.forEach((req)=>{
+        hideUserFromFeed.add(req.fromUserId.toString());
+        hideUserFromFeed.add(req.toUserId.toString());
+       });
+
+       //hide all the users that are present in the set or 
+       //find all users who are not present in the set converted to array 
+       // if the user Id is not logged in user Id
+
+       const user=await User.find({
+        $and:
+        [
+        {_id:{$nin:Array.from(hideUserFromFeed)}},
+        {_id:{$ne:loggedInUser._id}},
+        ]
+       }).select(USER_SAFE_DATA).skip(skip).limit(limit);
+       res.status(200).json({
+        success:true,
+        message:user
+       });
+
+}catch(err)
+{
+    next(err);
+}
+});
 
 module.exports=router;
