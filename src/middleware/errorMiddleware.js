@@ -45,7 +45,15 @@ const errorMiddleware = (err, req, res, next) => {
       message:err.message
     });
    }
+   //=======connection request review request
 
+   if(err.name==="reviewError")
+   {
+    return res.status(400).json({
+      success:false,
+      message:err.message
+    });
+   }
 
   // ====================
   // Mongoose Validation

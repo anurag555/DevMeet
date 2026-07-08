@@ -27,14 +27,15 @@ const connectionRequestSchema = new mongoose.Schema(
 );
 
 //adding compond index 
-connectionRequestSchema.index({fromUserId:1,toUserId:1});
+connectionRequestSchema.index({fromUserId:1,toUserId:1},
+  {unique:true}
+);
 
-connectionRequestSchema.pre("save",function(){
+connectionRequestSchema.pre("save",async function(){
   const connectionRequest=this;
   if(connectionRequest.fromUserId.equals(connectionRequest.toUserId)){
     throw new Error("cannot send connection request to yourself");
   }
-  next();
 });
 const ConnectionRequest = mongoose.model(
   "ConnectionRequest",

@@ -7,6 +7,7 @@ const {errorMiddleware}=require("./middleware/errorMiddleware");
 const authRouter =require('./routes/auth');
 const profileRouter=require('./routes/profile');
 const requestRouter=require('./routes/request');
+const userRouter=require('./routes/user');
 const app = express();
 
 
@@ -18,58 +19,7 @@ app.use(cookieParser());
 app.use("/",authRouter);
 app.use("/",profileRouter);
 app.use("/",requestRouter);
-
-
-
-
-
-
-// get all users
-app.get("/users", userAuth,async (req,res,next)=>{
-  try{
-    const users = await User.find();
-
-    return res.status(200).json({
-      success:true,
-      data:users
-    })
-  }catch(err){
-    next(err);
-  }
-});
-
-
-// get single user
-app.get("/users/:id", async (req,res,next)=>{
-  try{
-    const user = await User.findById(req.params.id);
-
-    if(!user)
-      return res.status(404).json({message:"Not found"});
-
-    return res.json(user);
-  }catch(err){
-    next(err);
-  }
-});
-
-
-// update
-
-
-// delete
-app.delete("/users/:id", async (req,res,next)=>{
-  try{
-    const user = await User.findByIdAndDelete(req.params.id);
-
-    if(!user)
-      return res.status(404).json({message:"Not found"});
-    return res.json({message:"Deleted"});
-  }catch(err){
-    next(err)
-  }
-})
-
+app.use("/",userRouter);
 app.use(errorMiddleware);
 
 connectDB().then(()=>{
