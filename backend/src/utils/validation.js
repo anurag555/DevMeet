@@ -48,15 +48,16 @@ const validateSigninData = async (data) => {
     throw error;
   }
 
-  const isPasswordValid = await user.validatePassword(password);
+  const isPasswordValid =
+    await user.validatePassword(password);
 
   if (!isPasswordValid) {
     const error = new Error("Invalid email or password.");
     error.name = "ValidateSigninError";
     throw error;
   }
-  const token= await user.getJWT();
-  return token;  
+
+  return user;
 };
 
 const validateUpdateData=async(req)=>{

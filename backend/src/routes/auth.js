@@ -29,24 +29,28 @@ router.post("/signup", async (req,res,next)=>{
 });
 
  //signin
- router.post("/login",async(req,res,next)=>{
-  try{
-    const token= await validateSigninData(req.body);
-    
-    res.cookie("token",token,
-       { expires: new Date(Date.now()+7*24*60*60*1000)
-       }
-    );
-    return res.status(200).json({
-      success:true,
-      message:"login successfull"
+router.post("/login", async (req, res, next) => {
+  try {
+    const user = await validateSigninData(req.body);
+
+    const token = await user.getJWT();
+
+    res.cookie("token", token, {
+      expires: new Date(
+        Date.now() + 7 * 24 * 60 * 60 * 1000
+      ),
+      httpOnly: true,
     });
-  }
-  catch(err)
-  {
+
+    return res.status(200).json({
+      success: true,
+      message: "Login successful",
+      user,
+    });
+  } catch (err) {
     next(err);
   }
- });
+});
 
  //logout
 
