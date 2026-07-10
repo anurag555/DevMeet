@@ -19,7 +19,7 @@ const Feed = () => {
           withCredentials: true,
         }
       );
-      dispatch(addFeed(res.data.message));
+      dispatch(addFeed(res.data.user));
     } catch (err) {
       console.error(err);
 

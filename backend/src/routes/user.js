@@ -98,7 +98,7 @@ try{
        }).select(USER_SAFE_DATA).skip(skip).limit(limit);
        res.status(200).json({
         success:true,
-        message:user
+        user
        });
 
 }catch(err)

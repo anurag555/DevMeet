@@ -39,6 +39,15 @@ const errorMiddleware = (err, req, res, next) => {
     });
   }
 
+   //password change error 
+
+   if (err.name === "PasswordChangeError") {
+  return res.status(400).send(err.message);
+}
+
+
+
+
   // ====================
   // Connection Request Errors
   // ====================
@@ -106,6 +115,8 @@ const errorMiddleware = (err, req, res, next) => {
       message: "Invalid ID format",
     });
   }
+
+  ///
 
   // ====================
   // Default Error
