@@ -66,8 +66,16 @@ const userSchema = new mongoose.Schema({
 about:{
   type:String,
   maxlength:100
+},
+photoUrl: {
+  type: String,
+  validate: {
+    validator: validator.isURL,
+    message: "Please provide a valid profile photo URL"
+  }
 }
-}, { timestamps: true });
+}
+, { timestamps: true });
 
 userSchema.methods.getJWT=async function (){
   const user=this;
