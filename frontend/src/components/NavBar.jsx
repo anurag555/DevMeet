@@ -1,7 +1,33 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import { BASE_URL } from "../utils/constants";
+import { removeUser } from "../utils/UserSlice";
+
 
 const NavBar=()=>{
+
+     const dispatch = useDispatch();
+
+const handleLogout = async () => {
+  try {
+    await axios.post(
+      BASE_URL+"/logout",
+      {},
+      { withCredentials: true }
+    );
+
+    dispatch(removeUser());
+  } catch (err) {
+    console.log(err);
+  }
+};
+
     const user=useSelector(store=>store.user);
+
+
+
+
+
     return  <div className="navbar bg-base-100 shadow-sm">
   <div className="flex-1">
     <a className="btn btn-ghost text-xl">DevMeets</a>
@@ -30,7 +56,7 @@ const NavBar=()=>{
           </a>
         </li>
         <li><a>Settings</a></li>
-        <li><a>Logout</a></li>
+        <li><button onClick={handleLogout}>Logout</button></li>
       </ul>
     </div>
   </div>
