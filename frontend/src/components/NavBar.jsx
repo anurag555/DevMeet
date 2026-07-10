@@ -1,11 +1,12 @@
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
+import { useNavigate } from "react-router";
 import { BASE_URL } from "../utils/constants";
 import { removeUser } from "../utils/UserSlice";
-
+import { Link } from "react-router";
 
 const NavBar=()=>{
-
+     const navigate = useNavigate();
      const dispatch = useDispatch();
 
 const handleLogout = async () => {
@@ -17,15 +18,13 @@ const handleLogout = async () => {
     );
 
     dispatch(removeUser());
+    navigate("/login");
   } catch (err) {
     console.log(err);
   }
 };
 
     const user=useSelector(store=>store.user);
-
-
-
 
 
     return  <div className="navbar bg-base-100 shadow-sm">
@@ -50,10 +49,10 @@ const handleLogout = async () => {
         tabIndex="-1"
         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
         <li>
-          <a className="justify-between">
+          <Link to="/profile" className="justify-between">
             Profile
             <span className="badge">New</span>
-          </a>
+          </Link>
         </li>
         <li><a>Settings</a></li>
         <li><button onClick={handleLogout}>Logout</button></li>

@@ -1,81 +1,131 @@
-const mongoose=require("mongoose");
-const validator=require("validator");
-const dotenv=require('dotenv');
+const mongoose = require("mongoose");
+const validator = require("validator");
 const jwt = require("jsonwebtoken");
-const bcrypt=require("bcrypt");
-const userSchema = new mongoose.Schema({
-  firstName: {
-    trim: true,
-    type: String,
-    required: true,
-    maxlength: 50,
-  },
-  lastName: {
-    trim: true,
-    type: String,
-    required: true,
-    maxlength: 50,
-  },
-  email: {
-    trim: true,
-    lowercase: true,
-    type: String,
-    required: true,
-    unique: true,
-    index: true,
-    validate: {
-      validator: validator.isEmail,
-      message: "invalid email"
-    }
-  },
-  password: {
-    type: String,
-    minlength: 8,
-    required: true,
-    select: false,
-    validate: {
-      validator: validator.isStrongPassword,
-      message: "enter a strong password"
-    }
-  },
-  age: {
-    type: Number,
-    min: 18
-  },
-  gender: {
-    type: String,
-    validate(value) {
-      if (!["male", "female", "other"].includes(value)) {
-        throw new Error("Gender Data is not Valid");
-      }
-    }
-  },
-  skills: {
-  type: [String],
-  validate: [
-    {
-      validator: (skills) => skills.length <= 50,
-      message: "Maximum 50 skills allowed"
+const bcrypt = require("bcrypt");
+
+const userSchema = new mongoose.Schema(
+  {
+    firstName: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 50,
     },
-    {
-      validator: (skills) => skills.every(skill => skill.length <= 20),
-      message: "Each skill must be at most 20 characters long"
-    }
-  ]
-},
-about:{
-  type:String,
-  maxlength:100
-},
-photoUrl: {
-  type: String,
-  validate: {
-    validator: validator.isURL,
-    message: "Please provide a valid profile photo URL"
-  }
-}
-}
-, { timestamps: true });
+
+    lastName: {
+      type: String,
+      required: true,
+      trim: true,
+      maxlength: 50,
+    },
+
+    email: {
+      type: String,
+      required: true,
+      unique: true,
+      index: true,
+      trim: true,
+      lowercase: true,
+      validate: {
+        validator: validator.isEmail,
+        message: "Invalid email",
+      },
+    },
+
+    password: {
+      type: String,
+      required: true,
+      minlength: 8,
+      select: false,
+    },
+
+    photoUrl: {
+      type: String,
+      default:
+        "https://cdn-icons-png.flaticon.com/512/149/149071.png",
+      validate: {
+        validator: validator.isURL,
+        message: "Invalid photo URL",
+      },
+    },
+
+    age: {
+      type: Number,
+      min: 18,
+    },
+
+    gender: {
+      type: String,
+      enum: ["male", "female", "other"],
+    },
+
+    about: {
+      type: String,
+      maxlength: 250,
+      default: "",
+    },
+
+    skills: {
+      type: [String],
+      default: [],
+      validate: [
+        {
+          validator: (skills) => skills.length <= 20,
+          message: "Maximum 20 skills allowed",
+        },
+        {
+          validator: (skills) =>
+            skills.every((skill) => skill.length <= 30),
+          message: "Each skill must be at most 30 characters",
+        },
+      ],
+    },
+
+    role: {
+      type: String,
+      maxlength: 50,
+      default: "Developer",
+    },
+
+    college: {
+      type: String,
+      maxlength: 100,
+      default: "",
+    },
+
+    location: {
+      type: String,
+      maxlength: 100,
+      default: "India",
+    },
+
+    github: {
+      type: String,
+      default: "",
+      validate: {
+        validator: (url) =>
+          !url || validator.isURL(url),
+        message: "Invalid GitHub URL",
+      },
+    },
+
+    linkedin: {
+      type: String,
+      default: "",
+      validate: {
+        validator: (url) =>
+          !url || validator.isURL(url),
+        message: "Invalid LinkedIn URL",
+      },
+    },
+
+    isOpenToCollaborate: {
+      type: Boolean,
+      default: true,
+    },
+  },
+  { timestamps: true }
+);
 
 userSchema.methods.getJWT=async function (){
   const user=this;

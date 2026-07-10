@@ -1,5 +1,5 @@
 
-function Profile() {
+const Profile=()=>{  
   return (
     <div>
       profile 
