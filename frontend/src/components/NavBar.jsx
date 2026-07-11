@@ -68,6 +68,12 @@ const handleLogout = async () => {
   </li>
 
   <li>
+    <Link to ="/requests">
+      requests
+    </Link>
+  </li>
+
+  <li>
     <button onClick={handleLogout}>
       Logout
     </button>

@@ -15,7 +15,7 @@ router.get("/user/requests",userAuth,async (req,res,next)=>{
             toUserId:loggedInUser._id,
             status:"interested"
           }).populate("fromUserId",USER_SAFE_DATA);
-          const data=connertionRequests.map((row)=>row.fromUserId)
+          const data=connertionRequests.map((row)=>row.fromUserId);
        return  res.status(200).json({
          success:true,
          message:"connection requests are ",data

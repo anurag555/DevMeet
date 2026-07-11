@@ -2,10 +2,12 @@ import Body from "./Body";
 import Login from "./Login";
 import Profile from "./Profile";
 import Feed from "./Feed";
+import Requests from "./Requests";
 import Connections from "./Connections";
 import { Provider } from "react-redux";
 import appStore from "../utils/appStore";
 import {BrowserRouter,Routes,Route} from "react-router";
+
 function App() {
   return (
     <Provider store={appStore}>
@@ -18,6 +20,7 @@ function App() {
   <Route path="feed" element={<Feed />} />
   <Route path="profile" element={<Profile />} />
   <Route path="connections" element={<Connections/>}/>
+  <Route path="requests" element={<Requests/>}/>
 </Route>
         </Routes>
       </BrowserRouter>
