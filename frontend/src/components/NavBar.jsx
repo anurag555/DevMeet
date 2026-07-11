@@ -29,7 +29,7 @@ const handleLogout = async () => {
 
     return  <div className="navbar bg-base-100 shadow-sm">
   <div className="flex-1">
-    <a className="btn btn-ghost text-xl">DevMeets</a>
+    <Link className="btn btn-ghost text-xl" to ="/">DevMeets</Link>
   </div>
   <div className="flex gap-2">
     <input type="text" placeholder="Search" className="input input-bordered w-24 md:w-auto" />
@@ -45,18 +45,34 @@ const handleLogout = async () => {
              />
         </div>
       </div>
-      <ul
-        tabIndex="-1"
-        className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li>
-          <Link to="/profile" className="justify-between">
-            Profile
-            <span className="badge">New</span>
-          </Link>
-        </li>
-        <li><a>Settings</a></li>
-        <li><button onClick={handleLogout}>Logout</button></li>
-      </ul>
+     <ul
+  tabIndex={0}
+  className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
+>
+  <li>
+    <Link to="/feed">
+      Feed
+    </Link>
+  </li>
+
+  <li>
+    <Link to="/profile">
+      Profile
+    </Link>
+  </li>
+
+  <li>
+    <Link to ="/connections">
+      Connections
+    </Link>
+  </li>
+
+  <li>
+    <button onClick={handleLogout}>
+      Logout
+    </button>
+  </li>
+</ul>
     </div>
   </div>
 </div>

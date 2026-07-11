@@ -1,4 +1,4 @@
-import { Outlet, useNavigate } from "react-router";
+import { Outlet, useLocation, useNavigate } from "react-router";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 import axios from "axios";
@@ -10,7 +10,7 @@ import { useEffect } from "react";
 const Body = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-
+  const location =useLocation();
   const userData = useSelector((store) => store.user);
 
   const fetchUser = async () => {
@@ -39,11 +39,13 @@ const Body = () => {
   }, [userData]);
 
   return (
-    <div>
-      <NavBar />
-      <Outlet />
-      <Footer />
-    </div>
+  <>
+    {location.pathname !== "/login" && <NavBar />}
+
+    <Outlet />
+
+    {location.pathname !== "/login" && <Footer />}
+  </>
   );
 };
 
