@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import { BASE_URL } from "../utils/constants";
+import { useNavigate } from "react-router";
 
 const EditProfile = ({ user }) => {
   const [formData, setFormData] = useState({
@@ -23,7 +24,7 @@ const EditProfile = ({ user }) => {
 
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
-  
+  const navigate=useNavigate();
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -318,6 +319,9 @@ const EditProfile = ({ user }) => {
   font-medium
   transition
   "
+  onClick={()=>{
+    navigate("/profile/password");
+  }}
 >
   Change Password →
 </button>
