@@ -4,6 +4,7 @@ import axios from "axios";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/UserSlice";
 import { BASE_URL } from "../utils/constants";
+import toast from "react-hot-toast";
 const Login = () => {
     const dispatch=useDispatch();
    const navigate=useNavigate();
@@ -25,9 +26,12 @@ const Login = () => {
     );
     dispatch(addUser(res.data.user));
        navigate("/feed");
-  } catch (err) {
-    console.log(err);
-  }
+  }  catch(err){
+  toast.error(
+    err?.response?.data?.message ||
+    "Login failed"
+  );
+}
 };
 
 const handleSignup = async () => {
@@ -45,11 +49,14 @@ const handleSignup = async () => {
       }
     );
    dispatch(addUser(res.data.user));
-
+    toast.success("Account created successfully");
     navigate("/profile");
-  } catch (err) {
-    console.error(err);
-  }
+  } catch(err){
+  toast.error(
+    err?.response?.data?.message ||
+    "signup failed"
+  );
+}
 };
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4">

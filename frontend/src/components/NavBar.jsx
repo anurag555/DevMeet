@@ -27,60 +27,127 @@ const handleLogout = async () => {
     const user=useSelector(store=>store.user);
 
 
-    return  <div className="navbar bg-base-100 shadow-sm">
-  <div className="flex-1">
-    <Link className="btn btn-ghost text-xl" to ="/">DevMeets</Link>
-  </div>
-  <div className="flex gap-2">
-    <input type="text" placeholder="Search" className="input input-bordered w-24 md:w-auto" />
-    <div className="dropdown dropdown-end">
-      <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
-        <div className="w-10 rounded-full">
-          <img
-            src={
-            user?.photoUrl ||
-              "https://cdn-icons-png.flaticon.com/512/1144/1144760.png"
-               }
-                  alt="Profile"
-             />
-        </div>
-      </div>
-     <ul
-  tabIndex={0}
-  className="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
->
-  <li>
-    <Link to="/feed">
-      Feed
-    </Link>
-  </li>
+return (
+  <div className="navbar bg-[#0f172a] border-b border-slate-700 px-4 md:px-8">
 
-  <li>
-    <Link to="/profile">
-      Profile
-    </Link>
-  </li>
-
-  <li>
-    <Link to ="/connections">
-      Connections
-    </Link>
-  </li>
-
-  <li>
-    <Link to ="/requests">
-      requests
-    </Link>
-  </li>
-
-  <li>
-    <button onClick={handleLogout}>
-      Logout
-    </button>
-  </li>
-</ul>
+    <div className="flex-1">
+      <Link
+        to="/feed"
+        className="text-2xl font-bold text-white hover:text-blue-400 transition"
+      >
+        DevMeets
+      </Link>
     </div>
+
+    <div className="flex items-center gap-3">
+
+      <div className="hidden md:flex items-center gap-4 mr-4">
+
+        <Link
+          to="/feed"
+          className="text-slate-300 hover:text-white transition"
+        >
+          Feed
+        </Link>
+
+        <Link
+          to="/connections"
+          className="text-slate-300 hover:text-white transition"
+        >
+          Connections
+        </Link>
+
+        <Link
+          to="/requests"
+          className="text-slate-300 hover:text-white transition"
+        >
+          Requests
+        </Link>
+
+      </div>
+
+      <div className="dropdown dropdown-end">
+
+        <div
+          tabIndex={0}
+          role="button"
+          className="avatar cursor-pointer"
+        >
+          <div className="w-11 rounded-full ring ring-blue-500 ring-offset-2 ring-offset-[#0f172a]">
+
+            <img
+              src={
+                user?.photoUrl ||
+                "https://cdn-icons-png.flaticon.com/512/1144/1144760.png"
+              }
+              alt="Profile"
+            />
+
+          </div>
+        </div>
+
+        <ul
+          tabIndex={0}
+          className="
+          menu menu-sm
+          dropdown-content
+          mt-3
+          w-56
+          rounded-2xl
+          bg-[#0f172a]
+          border
+          border-slate-700
+          shadow-xl
+          z-50
+          "
+        >
+
+          <li className="menu-title">
+            <span>
+              {user?.firstName || "Developer"}
+            </span>
+          </li>
+
+          <li>
+            <Link to="/profile">
+              Profile
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/feed">
+              Feed
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/connections">
+              Connections
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/requests">
+              Requests
+            </Link>
+          </li>
+
+          <li>
+            <button
+              onClick={handleLogout}
+              className="text-red-400"
+            >
+              Logout
+            </button>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
   </div>
-</div>
+);
 };
 export default NavBar;

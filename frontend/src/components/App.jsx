@@ -5,6 +5,7 @@ import ChangePassword from "./ChangePassword";
 import Feed from "./Feed";
 import Requests from "./Requests";
 import Connections from "./Connections";
+import { Toaster } from "react-hot-toast";
 
 import { Provider } from "react-redux";
 import appStore from "../utils/appStore";
@@ -14,6 +15,12 @@ function App() {
   return (
     <Provider store={appStore}>
         <div data-theme="night" className="min-h-screen">
+           <Toaster
+      position="top-right"
+      toastOptions={{
+        duration: 3000,
+      }}
+    />
       <BrowserRouter>
         <Routes>
         <Route path="/" element={<Body />}>
