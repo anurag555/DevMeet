@@ -9,6 +9,9 @@ const Login = () => {
    const navigate=useNavigate();
     const [email,setEmail]=useState("");
     const [password,setPassword]=useState("");
+    const [firstName,setFirstName]=useState("");
+    const [lastName,setLastName]=useState("");
+    const [isLogin, setIsLogin] = useState(true);
 
     const handleLogin = async () => {
       
@@ -26,17 +29,81 @@ const Login = () => {
     console.log(err);
   }
 };
+
+const handleSignup = async () => {
+  try {
+    const res=await axios.post(
+      BASE_URL + "/signup",
+      {
+        firstName,
+        lastName,
+        email,
+        password,
+      },
+      {
+        withCredentials: true,
+      }
+    );
+   dispatch(addUser(res.data.user));
+
+    navigate("/profile");
+  } catch (err) {
+    console.error(err);
+  }
+};
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4">
       <div className="card w-full max-w-md bg-base-200 shadow-2xl border border-base-300">
         <div className="card-body">
-          <h2 className="text-3xl font-bold text-center mb-2">
-            Welcome Back
-          </h2>
+         <h2 className="text-3xl font-bold text-center mb-2">
+  {isLogin ? "Welcome Back" : "Join DevMeets"}
+</h2>
 
-          <p className="text-center text-base-content/70 mb-6">
-            Sign in to continue to DevMeets
-          </p>
+<p className="text-center text-base-content/70 mb-6">
+  {isLogin
+    ? "Sign in to continue to DevMeets"
+    : "Create your developer profile"}
+</p>
+
+{!isLogin && (
+  <>
+    <div className="form-control mb-4">
+      <label className="label">
+        <span className="label-text">
+          First Name
+        </span>
+      </label>
+
+      <input
+        type="text"
+        value={firstName}
+        placeholder="John"
+        className="input input-bordered w-full"
+        onChange={(e) =>
+          setFirstName(e.target.value)
+        }
+      />
+    </div>
+
+    <div className="form-control mb-4">
+      <label className="label">
+        <span className="label-text">
+          Last Name
+        </span>
+      </label>
+
+      <input
+        type="text"
+        value={lastName}
+        placeholder="Doe"
+        className="input input-bordered w-full"
+        onChange={(e) =>
+          setLastName(e.target.value)
+        }
+      />
+    </div>
+  </>
+)}
 
           <div className="form-control mb-4">
             <label className="label">
@@ -66,18 +133,28 @@ const Login = () => {
             />
           </div>
 
-          <button className="btn btn-primary w-full" 
-          onClick={handleLogin}>
-            Login
-          </button>
-          <div className="divider">OR</div>
 
-          <p className="text-center text-sm text-base-content/70">
-            New to DevMeets?{" "}
-            <span className="link link-primary font-medium">
-              Create Account
-            </span>
-          </p>
+          <button
+  className="btn btn-primary w-full"
+  onClick={isLogin ? handleLogin : handleSignup}
+>
+  {isLogin ? "Login" : "Create Account"}
+</button>
+
+<div className="divider">OR</div>
+
+<p className="text-center text-sm text-base-content/70">
+  {isLogin
+    ? "New to DevMeets?"
+    : "Already have an account?"}
+
+  <button
+    className="link link-primary ml-1"
+    onClick={() => setIsLogin(!isLogin)}
+  >
+    {isLogin ? "Create Account" : "Login"}
+  </button>
+</p>
         </div>
       </div>
     </div>

@@ -5,25 +5,44 @@ const {User}=require('../models/user');
 const {validateSignupData,validateSigninData}=require('../utils/validation');
 
 // signup
-router.post("/signup", async (req,res,next)=>{
-  try{
-    //validation of req 
+router.post("/signup", async (req, res, next) => {
+  try {
     validateSignupData(req.body);
-    const{firstName,lastName,email,password}=req.body;
-    //encrypt the password
-   const passwordHash=await bcrypt.hash(password,10);
-    
-    await User.create({
+
+    const {
       firstName,
       lastName,
-       email,
-      password:passwordHash
+      email,
+      password,
+    } = req.body;
+
+    const passwordHash = await bcrypt.hash(
+      password,
+      10
+    );
+
+    const user = await User.create({
+      firstName,
+      lastName,
+      email,
+      password: passwordHash,
     });
+
+    const token = await user.getJWT();
+
+    res.cookie("token", token, {
+      expires: new Date(
+        Date.now() + 7 * 24 * 60 * 60 * 1000
+      ),
+      httpOnly: true,
+    });
+
     return res.status(201).json({
-      success:true,
-      message:"User created"
+      success: true,
+      message: "User created successfully",
+      user,
     });
-  }catch(err){
+  } catch (err) {
     next(err);
   }
 });
