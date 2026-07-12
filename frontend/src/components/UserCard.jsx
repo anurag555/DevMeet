@@ -1,7 +1,22 @@
+import axios from "axios";
 import { FaGithub, FaLinkedin, FaMapMarkerAlt } from "react-icons/fa";
+import { BASE_URL } from "../utils/constants";
+import { useDispatch } from "react-redux";
+import { removeFeed } from "../utils/feedSlice";
 
 const UserCard = ({ user }) => {
+  const dispatch=useDispatch();
   if (!user) return null;
+  const handleSendRequest=async(status,userId)=>{
+    try{
+        await axios.post(BASE_URL+"/request/send/"+status+"/"+userId,{},{
+          withCredentials:true,
+        });
+    }catch(err)
+    {
+      console.error(err);
+    }
+  }
 
   const {
     firstName,
@@ -13,8 +28,9 @@ const UserCard = ({ user }) => {
     skills = [],
     github,
     linkedin,
+    _id
   } = user;
-
+   
   return (
     <div className="w-[430px] max-w-[90vw] bg-[#0f172a] border border-slate-700 rounded-3xl overflow-hidden shadow-xl">
 
@@ -127,12 +143,22 @@ const UserCard = ({ user }) => {
 
             <button
               className="flex-1 h-12 rounded-xl border border-slate-600 text-slate-300 hover:bg-slate-800 transition"
+              onClick={async ()=>{
+               await handleSendRequest("ignored",_id);
+               dispatch(removeFeed(_id));
+
+              }}
             >
               Pass
             </button>
-
+            
             <button
               className="flex-1 h-12 rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition"
+              onClick={async ()=>{
+               await  handleSendRequest("interested",_id);
+                dispatch(removeFeed(_id));
+
+              }}
             >
               Collaborate
             </button>

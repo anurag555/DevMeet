@@ -75,11 +75,6 @@ const ConnectionCard = ({ user }) => {
           )}
 
         </div>
-
-        <button className="btn btn-sm btn-outline">
-          View Profile
-        </button>
-
       </div>
 
     </div>

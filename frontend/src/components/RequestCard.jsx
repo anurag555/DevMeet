@@ -1,4 +1,25 @@
-const RequestCard = ({ user }) => {
+import { useDispatch } from 'react-redux';
+import {BASE_URL} from '../utils/constants';
+import axios from "axios";
+import { removeRequest } from '../utils/requestSlice';
+
+
+
+
+const RequestCard = ({ user,requestId }) => {
+  const dispatch=useDispatch();
+  console.log(requestId);
+  console.log(user);
+  const reviewRequest=async(status)=>{
+   try{
+          await axios.post(BASE_URL+"/request/review/"+status+"/"+requestId,{},{
+          withCredentials:true,
+         });
+   }catch(err)
+   {
+    console.error(err.message);
+   }
+  };
   return (
     <div className="bg-[#0f172a] border border-slate-700 rounded-2xl p-5">
 
@@ -44,13 +65,19 @@ const RequestCard = ({ user }) => {
       <div className="flex gap-3 mt-5">
 
         <button
-          className="btn btn-success flex-1"
+          className="btn btn-success flex-1" onClick={async ()=>{await reviewRequest("accepted");
+            dispatch(removeRequest(requestId));
+          }
+
+      }
         >
           Accept
         </button>
 
         <button
-          className="btn btn-error flex-1"
+          className="btn btn-error flex-1" onClick={async ()=> {await reviewRequest("rejected");
+            dispatch(removeRequest(requestId));}
+          }
         >
           Reject
         </button>

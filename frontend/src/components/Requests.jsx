@@ -64,10 +64,11 @@ const Requests = () => {
         </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-  {requests.map((user) => (
+  {requests.map((request) => (
     <RequestCard
-      key={user._id}
-      user={user}
+       key={request.requestId}
+    user={request.user}
+    requestId={request.requestId}
     />
   ))}
 </div>

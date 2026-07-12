@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { BASE_URL } from "../utils/constants";
 import ConnectionCard from "./connectionCard";
+import Loading from "./Loading";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { addConnections } from "../utils/connectionSlice";
@@ -25,7 +26,9 @@ const Connections = () => {
     useEffect(()=>{
         fetchConnections();
     },[]);
-    if (!connections)return ;
+   if (!connections) {
+  return <Loading />;
+}
 
 
   if (connections.length === 0) {
@@ -84,9 +87,9 @@ const Connections = () => {
         Total Connections
       </p>
 
-      <h2 className="text-2xl font-bold text-white">
-        0
-      </h2>
+     <h2 className="text-2xl font-bold text-white">
+  {connections.length}
+</h2>
     </div>
 
     {/* Connections Grid */}
@@ -99,22 +102,6 @@ const Connections = () => {
     />
   ))}
 </div>
-
-      {/* Future ConnectionCard Components */}
-
-      <div className="bg-[#0f172a] border border-slate-700 rounded-2xl p-6 flex flex-col items-center text-center">
-
-        <div className="w-16 h-16 rounded-full bg-slate-800 mb-4"></div>
-
-        <h3 className="text-white font-semibold">
-          No Connections Yet
-        </h3>
-
-        <p className="text-slate-400 text-sm mt-2">
-          Start collaborating with developers and build your network.
-        </p>
-
-      </div>
 
     </div>
 

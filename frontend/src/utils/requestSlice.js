@@ -4,9 +4,13 @@ name:'requests',
 initialState:[],
 reducers:{
     addRequests:(state,action)=>action.payload,
+    removeRequest:(state,action)=>{
+        const newArray=state.filter(r=>r.requestId !== action.payload);
+        return newArray;
+    }
 
 },
 });
-export const{addRequests}=requestSlice.actions;
+export const{addRequests,removeRequest}=requestSlice.actions;
 export default requestSlice.reducer;
 

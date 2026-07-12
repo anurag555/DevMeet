@@ -20,8 +20,6 @@ const Login = () => {
         password,
       },{withCredentials:true}
     );
-
-    console.log(res.data);
     dispatch(addUser(res.data.user));
        navigate("/feed");
   } catch (err) {
