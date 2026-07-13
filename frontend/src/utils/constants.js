@@ -1,2 +1,2 @@
-const BASE_URL="http://localhost:3000";
+const BASE_URL="https://devmeet-5oxo.onrender.com";
 export {BASE_URL};
