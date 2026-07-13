@@ -8,7 +8,7 @@ const profileRouter=require('./routes/profile');
 const requestRouter=require('./routes/request');
 const userRouter=require('./routes/user');
 const chatRouter=require('./routes/chat');
-
+const path = require("path");
 const http=require("http");
 const initializeSocket = require("./utils/socket");
 
@@ -22,14 +22,22 @@ app.use(express.json());
 // used as a middleware to parse the cookies 
 app.use(cookieParser());
 
-app.use("/",authRouter);
-app.use("/",profileRouter);
-app.use("/",requestRouter);
-app.use("/",userRouter);
-app.use("/",chatRouter);
+app.use("/api", authRouter);
+app.use("/api", profileRouter);
+app.use("/api", requestRouter);
+app.use("/api", userRouter);
+app.use("/api", chatRouter);
+
+
+const frontendPath = path.join(__dirname, "../../frontend/dist");
+
+app.use(express.static(frontendPath));
+
+app.use((req, res) => {
+  res.sendFile(path.join(frontendPath, "index.html"));
+});
+
 app.use(errorMiddleware);
-
-
 const server=http.createServer(app);
 initializeSocket(server);
 

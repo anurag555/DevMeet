@@ -66,6 +66,7 @@ useEffect(() => {
     if (!userId) return;
 
     socketRef.current = createSocketConnection();
+    
 
     socketRef.current.emit("joinChat", {
       firstName,
