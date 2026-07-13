@@ -18,7 +18,7 @@ const Requests = () => {
        dispatch(addRequests(res.data.data));
         }catch(err)
         {
-            console.error(err);
+             console.log(err?.response?.data?.message);
         }
     };
     useEffect(()=>{

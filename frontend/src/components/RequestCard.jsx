@@ -8,8 +8,6 @@ import { removeRequest } from '../utils/requestSlice';
 
 const RequestCard = ({ user,requestId }) => {
   const dispatch=useDispatch();
-  console.log(requestId);
-  console.log(user);
   const reviewRequest=async(status)=>{
    try{
           await axios.post(BASE_URL+"/request/review/"+status+"/"+requestId,{},{
@@ -17,7 +15,7 @@ const RequestCard = ({ user,requestId }) => {
          });
    }catch(err)
    {
-    console.error(err.message);
+      console.log(err?.response?.data?.message);
    }
   };
   return (

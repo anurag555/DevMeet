@@ -2,6 +2,7 @@ const express=require('express');
 const { userAuth } = require('../middleware/auth');
 const {User}=require('../models/user');
 const { ConnectionRequest } = require('../models/connectionRequest');
+const {canChat} =require('../utils/chatAuth');
 const router=express.Router();
 
 const USER_SAFE_DATA="firstName lastName age gender about skills";
@@ -110,5 +111,43 @@ try{
     next(err);
 }
 });
+
+//delete the connection of logged in user 
+router.delete(
+  "/connection/:targetUserId",
+  userAuth,
+  async (req, res, next) => {
+    try {
+      const userId = req.user._id;
+      const { targetUserId } = req.params;
+
+      await canChat(userId, targetUserId);
+
+      await ConnectionRequest.findOneAndDelete({
+        $or: [
+          {
+            fromUserId: userId,
+            toUserId: targetUserId,
+            status: "accepted",
+          },
+          {
+            fromUserId: targetUserId,
+            toUserId: userId,
+            status: "accepted",
+          },
+        ],
+      });
+
+      return res.status(200).json({
+        success: true,
+        message: "Connection removed",
+      });
+    } catch (err) {
+      next(err);
+    }
+  }
+);
+
+
 
 module.exports=router;

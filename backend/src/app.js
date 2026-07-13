@@ -7,6 +7,11 @@ const authRouter =require('./routes/auth');
 const profileRouter=require('./routes/profile');
 const requestRouter=require('./routes/request');
 const userRouter=require('./routes/user');
+const chatRouter=require('./routes/chat');
+
+const http=require("http");
+const initializeSocket = require("./utils/socket");
+
 
 const app = express();
 
@@ -21,12 +26,18 @@ app.use("/",authRouter);
 app.use("/",profileRouter);
 app.use("/",requestRouter);
 app.use("/",userRouter);
+app.use("/",chatRouter);
 app.use(errorMiddleware);
+
+
+const server=http.createServer(app);
+initializeSocket(server);
+
 
 connectDB().then(()=>{
     console.log("Database Connected Successfully");
-    app.listen(3000, () => {
-    console.log("Server running on port 3000");
+    server.listen(process.env.PORT, () => {
+    console.log(`Server running on port ${process.env.PORT}`);
 });
 })
 .catch((err)=>{

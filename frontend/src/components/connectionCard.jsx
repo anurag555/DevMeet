@@ -1,6 +1,36 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { Link } from "react-router";
+import axios from "axios";
+import {BASE_URL} from "../utils/constants";
+import { useDispatch } from "react-redux";
+import { removeConnection } from "../utils/connectionSlice";
+import toast from "react-hot-toast";
 
 const ConnectionCard = ({ user }) => {
+  const dispatch=useDispatch();
+  const handleRemoveConnection = async () => {
+  try {
+
+    await axios.delete(
+      `${BASE_URL}/connection/${user._id}`,
+      {
+        withCredentials: true,
+      }
+    );
+
+    dispatch(removeConnection(user._id));
+
+    toast.success(
+      "Connection removed"
+    );
+  } catch (err) {
+    toast.error(
+      err?.response?.data?.message
+    );
+  }
+};
+
+
   return (
     <div className="bg-[#0f172a] border border-slate-700 rounded-2xl p-5 hover:border-slate-600 transition">
 
@@ -48,34 +78,53 @@ const ConnectionCard = ({ user }) => {
 
       </div>
 
-      <div className="flex items-center justify-between mt-5">
+<div className="mt-5">
 
-        <div className="flex gap-3">
+  <div className="flex gap-3 mb-4">
 
-          {user?.github && (
-            <a
-              href={user.github}
-              target="_blank"
-              rel="noreferrer"
-              className="text-slate-400 hover:text-white"
-            >
-              <FaGithub size={20} />
-            </a>
-          )}
+    {user?.github && (
+      <a
+        href={user.github}
+        target="_blank"
+        rel="noreferrer"
+        className="text-slate-400 hover:text-white transition"
+      >
+        <FaGithub size={20} />
+      </a>
+    )}
 
-          {user?.linkedin && (
-            <a
-              href={user.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="text-slate-400 hover:text-white"
-            >
-              <FaLinkedin size={20} />
-            </a>
-          )}
+    {user?.linkedin && (
+      <a
+        href={user.linkedin}
+        target="_blank"
+        rel="noreferrer"
+        className="text-slate-400 hover:text-white transition"
+      >
+        <FaLinkedin size={20} />
+      </a>
+    )}
 
-        </div>
-      </div>
+  </div>
+
+  <div className="flex gap-3">
+
+    <Link
+      to={`/chat/${user._id}`}
+      className="btn btn-sm btn-outline flex-1"
+    >
+      Chat
+    </Link>
+
+    <button
+      className="btn btn-sm btn-outline btn-error flex-1"
+      onClick={handleRemoveConnection}
+    >
+      Remove
+    </button>
+
+  </div>
+
+</div>
 
     </div>
   );

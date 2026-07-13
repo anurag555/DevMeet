@@ -10,6 +10,7 @@ import { Toaster } from "react-hot-toast";
 import { Provider } from "react-redux";
 import appStore from "../utils/appStore";
 import {BrowserRouter,Routes,Route} from "react-router";
+import Chat from "./Chat";
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
   <Route path="profile/password" element={<ChangePassword />} />
   <Route path="connections" element={<Connections/>}/>
   <Route path="requests" element={<Requests/>}/>
+  <Route path="chat/:targetUserId" element={<Chat/>}/>
 </Route>
         </Routes>
       </BrowserRouter>
