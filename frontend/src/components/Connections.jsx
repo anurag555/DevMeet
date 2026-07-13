@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { BASE_URL } from "../utils/constants";
-import ConnectionCard from "./ConnectionCard";
+import ConnectionCard from "./Connectioncard";
 import Loading from "./Loading";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
