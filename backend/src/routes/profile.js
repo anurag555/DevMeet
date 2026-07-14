@@ -2,6 +2,10 @@ const express=require('express');
 const router=express.Router();
 const { userAuth } = require('../middleware/auth');
 const {validateUpdateData}=require('../utils/validation');
+const {User}=require('../models/user');
+const validator = require("validator");
+const bcrypt = require("bcrypt");
+
 
 // view profile of the user
 router.get("/profile/view",userAuth,async(req,res,next)=>{
