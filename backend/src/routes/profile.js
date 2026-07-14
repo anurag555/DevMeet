@@ -2,7 +2,9 @@ const express=require('express');
 const router=express.Router();
 const { userAuth } = require('../middleware/auth');
 const {validateUpdateData}=require('../utils/validation');
-
+const {User}=require('../models/user');
+const validator = require("validator");
+const bcrypt = require("bcrypt");
 // view profile of the user
 router.get("/profile/view",userAuth,async(req,res,next)=>{
   try{
@@ -34,7 +36,7 @@ router.patch("/profile/edit",userAuth,async (req,res,next)=>{
 
 
 
-//edit profile password
+
 
 // edit profile password
 
@@ -68,7 +70,7 @@ router.patch(
         error.name = "UpdateNotAllowedError";
         throw error;
       }
-
+       
       const user = await User.findById(
         req.user._id
       ).select("+password");
